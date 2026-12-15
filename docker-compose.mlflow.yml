@@ -1,0 +1,26 @@
+# Service indépendant : aucun accès aux volumes ou secrets MaintiDoc.
+name: maintidoc-mlflow
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0-full
+    init: true
+    entrypoint: ["mlflow"]
+    command: ["server", "--host", "0.0.0.0", "--port", "5000", "--workers", "1", "--backend-store-uri", "sqlite:////tracking/mlflow.db", "--no-serve-artifacts", "--default-artifact-root", "/tracking/artifacts", "--allowed-hosts", "localhost:*,127.0.0.1:*"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - tracking_data:/tracking
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    cpus: 1
+    environment:
+      MLFLOW_ENABLE_ASYNC_LOGGING: "false"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+volumes:
+  tracking_data:

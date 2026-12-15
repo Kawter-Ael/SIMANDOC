@@ -1,0 +1,35 @@
+name: Tests sans corpus privé
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Installer les dépendances CPU
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1 torchvision==0.29.1
+          python -m pip install -r requirements-docker.txt -r requirements-mcp.txt pytest
+          python -m pip check
+      - name: Tests de sécurité, retrieval et validation
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          LANGSMITH_TRACING: 'false'
+        run: >-
+          python -m pytest -q -p no:cacheprovider
+          tests/test_final_repair.py tests/test_retrieval.py
+          tests/test_telegram_security.py tests/test_streamlit_security.py
+          tests/test_portable_paths.py

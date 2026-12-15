@@ -1,0 +1,63 @@
+﻿# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+/private/
+*.token
+*.pem
+*.key
+
+# Base locale des comptes et fichiers auxiliaires SQLite
+/data/users.sqlite3*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Données privées et fichiers générés
+data/
+backups/
+private/
+maintidoc_san_extraction/
+
+# Secrets Streamlit
+.streamlit/secrets.toml
+
+# Secrets et tokens
+.env
+.env.*
+!.env.example
+*.token
+*.key
+*.pem
+
+# Logs
+*.log
+
+# Cache
+.pytest_cache/
+.cache/
+
+# Publications à examiner avant toute inclusion
+*.sqlite*
+*.db
+*.db-*
+*.pdf
+*.docx
+*.zip
+*.gguf
+*.safetensors
+*.ipynb
+/docs/
+/artifacts/
+/fine_tuning/corpus/
+/fine_tuning/extracted/
+/fine_tuning/dataset/
+/export_gguf_san_v1/
+/Diagnostic_Docker/
+/*.png
+venv/
+.mypy_cache/
+.ruff_cache/
+/.remote-review/
+/.validation-demo/
