@@ -1,0 +1,12 @@
+# Install in the shared workspace .venv. Does not change other lab manifests.
+qdrant-client>=1.15,<2
+streamlit>=1.57,<2
+pymupdf>=1.26
+numpy>=2
+pandas>=2
+Pillow>=10
+llama-index-core>=0.14,<0.15
+llama-index-embeddings-huggingface>=0.9,<1
+sentence-transformers>=5,<7
+ollama>=0.6,<1
+argon2-cffi

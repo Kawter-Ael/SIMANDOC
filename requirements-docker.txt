@@ -1,0 +1,10 @@
+-r requirements-step1.txt
+# These five versions are part of the active index compatibility fingerprint.
+pymupdf==2.1
+llama-index-core==0.14.26
+llama-index-embeddings-huggingface==0.9.0
+sentence-transformers==6.2.0
+transformers==5.22.2
+qdrant-client==1.20.0
+streamlit==1.64.0
+ollama==0.6.2

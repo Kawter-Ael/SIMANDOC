@@ -1,0 +1,4 @@
+-r requirements-docker.txt
+-r requirements-mcp.txt
+torch==2.14.1
+torchvision==0.29.1

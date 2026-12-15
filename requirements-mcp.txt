@@ -1,0 +1,7 @@
+# SDK MCP et graphe Agentic RAG utilisés par les deux conteneurs.
+mcp==2.3.0
+mcp-types==2.3.0
+langgraph==1.2.24
+langchain-core==1.4.7
+langsmith==0.16.10
+langchain-groq==1.1.3
