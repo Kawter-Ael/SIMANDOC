@@ -111,7 +111,7 @@ Les notebooks d'entraînement ne sont pas présents dans les fichiers inspectés
 
 ## Installation et lancement local
 
-Le projet utilise Python, Ollama, Qdrant, des modèles d'embeddings et, pour l'OCR, Tesseract. Les versions spécifiées dans les fichiers de dépendances doivent être vérifiées sur la plateforme cible ; aucun environnement verrouillé n'est fourni. Après publication de la branche, depuis PowerShell :
+Le projet utilise Python, Ollama, Qdrant, des modèles d'embeddings et, pour l'OCR, Tesseract. Les versions directes importantes sont alignées sur Docker, mais les dépendances transitives ne sont pas verrouillées. Vérifiez leur compatibilité sur la plateforme cible. Après publication de la branche, depuis PowerShell :
 
 ```powershell
 git clone --branch feature/github-publication https://github.com/Kawter-Ael/SIMANDOC.git
