@@ -19,6 +19,7 @@ COPY requirements-step1.txt requirements-docker.txt ./
 
 RUN python -m pip install \
         --index-url https://download.pytorch.org/whl/cpu \
+        --no-deps \
         torch==2.14.1 torchvision==0.29.1 \
     && python -m pip install -r requirements-docker.txt \
     && python -m pip check
