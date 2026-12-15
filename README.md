@@ -122,10 +122,12 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 python -m scripts.create_user
 python demo/creer_demo.py
+ollama pull qwen3-vl:4b-instruct
+$env:MAINTIDOC_OLLAMA_MODEL = 'qwen3-vl:4b-instruct'
 python -m streamlit run app_storage.py
 ```
 
-L'interface est normalement accessible sur `http://localhost:8501`. `.env` est lu par Docker Compose ; pour le lancement Python local, définissez les variables nécessaires dans l'environnement du terminal, par exemple `$env:MAINTIDOC_OLLAMA_MODEL = '<modèle Ollama installé>'`. Le modèle `maintidoc-san:v1` n'est pas inclus dans le dépôt. Configurez Ollama et les modèles d'embeddings avant utilisation. Exemple : importer le PDF fictif `demo/demo-san.pdf` dans **Documents**, l'indexer explicitement, puis poser une question dans **Assistant IA** et contrôler les pages citées. L'import et l'indexation téléchargent les modèles si nécessaire.
+L'interface est normalement accessible sur `http://localhost:8501`. Installez et démarrez Ollama avant la commande `ollama pull` ; le téléchargement du modèle nécessite plusieurs gigaoctets. `.env` est lu par Docker Compose ; pour le lancement Python local, définissez les variables nécessaires dans l'environnement du terminal. Le modèle fine-tuné `maintidoc-san:v1` n'est pas inclus dans le dépôt : l'exemple utilise le modèle de base. Exemple : importer le PDF fictif `demo/demo-san.pdf` dans **Documents**, l'indexer explicitement, puis poser une question dans **Assistant IA** et contrôler les pages citées. L'import et l'indexation téléchargent les modèles d'embeddings si nécessaire.
 
 Pour Docker Desktop, créez d'abord le compte avec les commandes ci-dessus, puis créez un jeton personnel :
 
